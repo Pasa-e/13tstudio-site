@@ -342,3 +342,39 @@ p { margin: 0; }
 .egg-pad [data-d="right"] { grid-column: 3; grid-row: 2; }
 @media (pointer: coarse) { .egg-pad { display: grid; } }
 .egg-help { color: var(--muted); font-size: 0.85rem; }
+
+/* Featured project: one wide card, cover beside the text on larger screens */
+@media (min-width: 900px) {
+  .projects-featured { grid-template-columns: 1fr; }
+  .projects-featured .project { grid-template-columns: 6fr 5fr; gap: 48px; align-items: center; }
+}
+.projects-featured .project-info { gap: 12px; }
+.projects-featured h3 { font-size: var(--step-2); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+/* kbasmaci.com cover: the back page of a sports paper, black ink and red */
+.project-cover.cover-paper {
+  --paper-bg: #F4F0E6; --paper-ink: #111111; --paper-red: #D7141A;
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  text-decoration: none;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 14px;
+  padding: clamp(20px, 5vw, 44px);
+  border: 1px solid var(--line);
+}
+.project-cover.cover-paper::after {
+  background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 4px);
+}
+.paper-kicker {
+  font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: .12em; text-transform: uppercase;
+  background: var(--paper-red); color: #fff; padding: 4px 10px;
+}
+.paper-head {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: .86; letter-spacing: -0.045em;
+}
+.paper-head em { font-style: normal; color: var(--paper-red); }
+.paper-rule { width: 100%; height: 0; border-top: 4px solid var(--paper-ink); border-bottom: 1px solid var(--paper-ink); padding-top: 3px; }
+.paper-cols { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.paper-cols i { height: 46px; background: repeating-linear-gradient(180deg, rgb(17 17 17 / .28) 0 3px, transparent 3px 9px); }
